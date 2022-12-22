@@ -1,0 +1,97 @@
+$schema: Dialog
+对话:
+  标题: 小测试
+  人物列表:
+    - 姓名: 吴枫  #第一个人物昵称
+      地址: https://res.pandateacher.com/QKNAE4A61668520897794.jpg
+                #图片可以通过上方工具栏的图片功能上传
+  内容:
+    - 问卷:
+        标题: 1. 选出对 ORDER BY 描述有误的一项？
+        类型: 单选
+        计分: 开始
+        计分板: true
+        选项:
+          - 标记: A
+            内容: 可以对一个或多个列进行排序
+          - 标记: B
+            内容: 升序使用 ASC 关键字，降序使用 DESC 关键字
+          - 标记: C
+            内容: 默认升序排序
+          - 标记: D
+            内容: 默认降序排序
+            分数: 25
+        答案: [D]
+        分数: 25
+        解析: |
+          ORDER BY 默认升序排序，故D错误。
+    - 问卷:
+        标题: 2. 你有一个数据库，其中包含一个名为学生的表。该表中有3列：学号（ student_id ）、学生分数（ student_mark ）、学生姓名（ student_name ）。
+                如何对这些数据进行排序，首先按分数，然后按学生姓名？
+        类型: 单选
+        # 计分: 开始
+        计分板: true
+        选项:
+          - 标记: A
+            内容: SELECT student_id, student_mark, student_name FROM Students ORDER student_name;
+          - 标记: B
+            内容: SELECT student_id, student_name FROM Students ORDER BY student_mark, ORDER BY student_name;
+          - 标记: C
+            内容: SELECT student_id, student_mark, student_name FROM Students;
+          - 标记: D
+            内容: SELECT student_id, student_mark, student_name FROM Students ORDER BY student_mark, student_name;
+            分数: 25
+        答案: [D]
+        分数: 25
+        解析: |
+          本题考察 ORDER BY 的使用。
+          题干没有说明具体排序方向，按默认方向排，即检索所有数据，并依次按照分数、学生姓名升序排序，选项D符合题意。
+          选项A ORDER BY 不完整且排序字段不全，选项B检索数据不全且使用了两次 ORDER BY 进行多列排序，选项C未进行排序。
+    - 问卷:
+        标题: 3. 你有一个数据库，其中包含一个名为学生的表。该表中有3列：学号（ student_id ）、学生分数（ student_mark ）、学生姓名（ student_name ）。
+                如何对这些数据进行排序，首先按学生姓名升序，然后按分数降序？
+        类型: 单选
+        # 计分: 开始
+        计分板: true
+        选项:
+          - 标记: A
+            内容: SELECT student_id, student_mark, student_name FROM Students ORDER BY student_name, student_mark DESC;
+            分数: 25
+          - 标记: B
+            内容: SELECT student_id, student_mark FROM Students ORDER BY student_name ASC, student_mark DESC;
+          - 标记: C
+            内容: SELECT student_id, student_mark, student_name FROM Students;
+          - 标记: D
+            内容: 所有选项都正确
+        答案: [A]
+        分数: 25
+        解析: |
+          本题考察 ORDER BY 、DESC 关键字的使用。
+          根据题意，检索所有数据，并依次按学生姓名升序，按分数降序，故选A。选项B没有检索所有数据，选项C没有排序。
+    - 问卷:
+        标题: 4. 你有一个数据库，其中包含一个名为学生的表。该表中有3列：学号（ student_id ）、学生分数（ student_mark ）、学生姓名（ student_name ）。
+                如何获取前三个不同的分数，并从高到低排序？
+        类型: 单选
+        计分: 结束
+        计分板: true
+        选项:
+          - 标记: A
+            内容: SELECT student_mark FROM Students ORDER BY student_mark DESC LIMIT 3;
+          - 标记: B
+            内容: SELECT student_mark FROM Students LIMIT 3 ORDER BY student_mark DESC;
+          - 标记: C
+            内容: SELECT DISTINCT student_mark FROM Students ORDER BY student_mark DESC LIMIT 3;
+            分数: 25
+          - 标记: D
+            内容: SELECT DISTINCT student_mark FROM Students LIMIT 3 ORDER BY student_mark DESC;
+        答案: [C]
+        分数: 25
+        解析: |
+          本题考察 DISTINCT、ORDER BY 、DESC 和 LIMIT 关键字的使用。
+          ORDER BY 的位置在 LIMIT 之前，LIMIT 放在最后。故选项B、D语法错误。选项A和C差异在于 DISTINCT ，什么时候会需要它呢？需要去重，或者取不同的值的时候.
+            本题需要取出3个不同的分数，所以需要去重，故选择C。
+    
+    - 发言:
+        谁: 吴枫
+        说:
+        - 怎么样？得满分💯了吗？
